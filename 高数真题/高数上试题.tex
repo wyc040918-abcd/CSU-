@@ -1,0 +1,205 @@
+\documentclass[UTF8,12pt]{ctexart}
+\usepackage[a3paper, landscape, top=2.5cm, bottom=2cm, left=2cm, right=2cm]{geometry}
+
+% 2. 引入双栏宏包（比直接用 documetclass 的 twocolumn 更好控制间距和中央分隔线）
+\usepackage{multicol}
+\setlength{\columnsep}{2cm}      % 设置两栏之间的间距
+
+\usepackage{graphicx}
+\usepackage{float}    
+\usepackage{lastpage}
+\usepackage{color}
+\usepackage{wrapfig}
+\usepackage{tikz}%
+\usepackage{harpoon}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{shapes.geometric, arrows}
+\usepackage{ulem}
+\usepackage{titlesec}
+\usepackage{colortbl}
+\usepackage{amsmath}
+
+\let\qty\undefined
+\usepackage{physics}
+\usepackage{listings}
+\usepackage{makecell}
+\usepackage{indentfirst}
+\usepackage{fancyhdr} 
+\usepackage{setspace}	
+\usepackage{bm}    
+\usepackage{siunitx}	
+\usepackage{amsfonts,amssymb,times}
+\usepackage{txfonts}
+\usepackage{enumerate}	
+\usepackage{tkz-euclide}
+\usetikzlibrary{automata,positioning}
+\usepackage{background}
+\usepackage[firstpage]{draftwatermark}
+\newcommand{\diff}{\mathop{}\!\mathrm{d}}  % 用于积分和微分中的d
+\SetWatermarkText{}	
+\SetWatermarkLightness{0.85}
+\SetWatermarkScale{0.4}
+\SetBgContents{}	
+\lstset{language=C,keywordstyle=\color{red},showstringspaces=false,rulesepcolor=\color{green}}
+\graphicspath{{images/}{figures/}}
+
+% 采用现代 LaTeX 挂钩机制，防止旧版 everypage 警告
+\AddToHook{shipout/background}{
+	\begin{tikzpicture}[remember picture,overlay]
+		\node[anchor=south east, 
+		xshift=-1cm, 
+		yshift=1cm, 
+		text=gray, 
+		opacity=0.5,
+		font=\footnotesize\itshape] 
+		at (current page.south east) 
+		{Editor:HKTK;powered by \LaTeX};
+	\end{tikzpicture}
+}
+
+% 设置行距为1倍
+\renewcommand{\baselinestretch}{1.2}
+\setlength{\parskip}{0.3em}  % 减小段落间距
+
+% 增大数学公式字号
+\usepackage{mathptmx}  % 使用Times字体的数学符号
+\everymath{\displaystyle}  % 所有行内公式使用展示样式
+
+% 手动调整数学字体大小
+\DeclareMathSizes{12}{14}{10}{8}  % 正文12pt时，数学字体14pt，上下标10pt，次下标8pt
+
+\newsavebox{\zdx}	
+\newcommand{\putzdx}{
+	\marginpar{
+		\vspace{-0.5cm}
+		\rotatebox[origin=c]{90}{
+			\usebox{\zdx}
+		}
+	}
+}
+
+\newcommand{\me}{\mathrm{e}}  
+\newcommand{\mi}{\mathrm{i}}
+\newcommand{\mj}{\mathrm{j}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\ds}{\displaystyle}
+
+% 【核心优化一】：重新定义选择题和并排题目的格式与宽度，使其完美平分 A3 单栏（约17.5cm）
+\newcommand{\fourch}[4]{\vspace{2pt}\\\begin{tabular}{*{4}{@{}p{4.3cm}}}A.~#1 & B.~#2 & C.~#3 & D.~#4\end{tabular}} 
+\newcommand{\twoch}[4]{\vspace{2pt}\\\begin{tabular}{*{2}{@{}p{8.6cm}}}A.~#1 & B.~#2\end{tabular}\\\begin{tabular}{*{2}{@{}p{8.6cm}}}C.~#3 & D.~#4\end{tabular}}   
+\newcommand{\onech}[4]{\\A.~#1\vspace{2pt}\\ B.~#2\vspace{2pt}\\ C.~#3\vspace{2pt}\\ D.~#4}  
+\newcommand{\twowh}[2]{\begin{tabular}{*{2}{@{}p{8.6cm}}}(1)~#1 & (2)~#2\end{tabular}}
+
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+
+% 设置章节标题格式 - 减少间距
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus 0.5ex minus .2ex}{0.8ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus 0.5ex minus .2ex}{0.6ex plus .2ex}
+
+% 自定义大题标题格式（不换行）
+\newcommand{\bigtitle}[1]{\noindent\large\bfseries #1\vspace{2pt}}
+
+% 调整enumerate环境间距
+\usepackage{enumitem}
+\setlist[enumerate]{topsep=0pt, partopsep=0pt, parsep=2pt, itemsep=2pt, leftmargin=2em}
+\setlist[enumerate,1]{label=\arabic*.}
+\setlist[enumerate,2]{label=(\arabic*)}
+
+\begin{document} 
+	
+	\fancyhf{} 
+	
+	\renewcommand{\hrulefill}{%
+		\leavevmode\leaders\hrule height 1.25pt\hfill\kern0pt }
+	\newcommand{\blanks}[1]{\underline{\hspace{#1}}}
+	
+	\makeatletter
+	\def\lastfox@putlabel{%
+		\immediate\write\@auxout{%
+			\string\newlabel{LastFox}{{\@arabic\c@fox}{}{}{}{}}}}
+	\AtEndDocument{\lastfox@putlabel}
+	\makeatother
+	\newcounter{foo}
+	\newcounter{fox}
+	\addtocounter{foo}{1}
+	\addtocounter{fox}{0} 
+	\fancyfoot[CE,CO]
+	
+	\vspace{10pt}
+	
+	% 【核心优化二】：试卷大抬头单独放在 multicols 外部，实现跨双栏水平居中
+
+	\vspace{15pt}
+	
+
+	\begin{multicols}{2}
+			\begin{spacing}{0}
+			\begin{center}
+				\textbf{\huge \kaishu 中南大学考试试卷}\\[12pt]
+				\textbf{\large  \kaishu 2025\~{}2026学年 \underline{第 2} 学期 \underline{高等数学 A（二）}课程}\\[12pt]
+				\kaishu(时间：2026年6月26日 星期五，10:00——11:40，共计：100分钟)\\[12pt]
+				\underline{80} 学时，\underline{5} 学分，\underline{闭卷}，总分100分，占总评成绩 \underline{60}\%
+			\end{center}
+		\end{spacing}
+		
+		\subsubsection*{一、选择题（每小题4分，共16分）}
+		\begin{enumerate}
+			\item 设直线 $L_1: x-1 = \frac{y-5}{-2} = z+8$ 与 $L_2: \begin{cases} x-y = 6, \\ 2y+z = 3, \end{cases}$ 则 $L_1$ 与 $L_2$ 的夹角为（ ）
+			\fourch{$\frac{\pi}{6}$}{$\frac{\pi}{4}$}{$\frac{\pi}{3}$}{$\frac{\pi}{2}$}
+			
+			\item 二元函数 $f(x,y) = \begin{cases} \frac{xy}{x^2+y^2}, & (x,y) \neq (0,0), \\ 0, & (x,y) = (0,0) \end{cases}$ 在点 $(0,0)$ 处（ ）
+			\twoch{连续，偏导数存在}{连续，偏导数不存在}{不连续，偏导数存在}{不连续，偏导数不存在}
+			
+			\item 设区域 $\Omega$ 由 $z=x^2+y^2$ 与 $z=1$ 围成，$f(x)$ 连续，$I = \iiint_{\Omega} f(z) \diff v$，则以下表达式错误的是（ ）
+			\twoch{$I = \pi \int_{0}^{1} z f(z) \diff z$}{$I = 2\pi \int_{0}^{1} r \diff r \int_{r^2}^{1} f(z) \diff z$}{$I = \int_{-1}^{1} \diff x \int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}} \diff y \int_{x^2+y^2}^{1} f(z) \diff z$}{$I = 2\pi \int_{0}^{1} f(z) \diff z \int_{0}^{z} r \diff r$}
+			
+			\item 若连续函数 $f(x)$ 满足关系式 $f(x) = \int_{0}^{2x} f(\frac{t}{2}) \diff t + \ln 2$，则 $f(x) = $（ ）
+			\fourch{$e^x \ln 2$}{$e^{2x} \ln 2$}{$e^x + \ln 2$}{$e^{2x} + \ln 2$}
+		\end{enumerate}
+		
+		\subsubsection*{二、填空题（每小题4分，共16分）}
+		\begin{enumerate}
+			\item 若曲面 $z = x^2 + y^2 - 4$ 过点 $P$ 的切平面与 $4x + 4y - z + 1 = 0$ 平行，则点 $P$ 的坐标为\blanks{2cm}.
+			
+			\item 计算 $\int_{0}^{\frac{\pi}{2}} \diff x \int_{x}^{\frac{\pi}{2}} \frac{\cos y}{y} \diff y = \blanks{2cm}$.
+			
+			\item 设 $L$ 是由曲线 $y^2 = 2(x+2)$ 及 $x=2$ 所围区域的边界，逆时针方向，则 $I = \oint_{L} \frac{x \diff y - y \diff x}{x^2+y^2} = \blanks{2cm}$.
+			
+			\item 微分方程 $x y' + y (\ln x - \ln y) = 0$ 满足条件 $y(1) = e^2$ 的特解为 $y = \blanks{2cm}$.
+		\end{enumerate}
+		
+		\subsubsection*{三、（8分）}
+		设函数 $z = f(xy, yg(x))$，函数 $f$ 具有二阶连续偏导数，函数 $g(x)$ 可导且在 $x=1$ 处取极值 $g(1)=1$，求 $\left. \frac{\partial^2 z}{\partial x \partial y} \right|_{\substack{x=1\\y=1}}$.
+		
+		\subsubsection*{四、计算题（第一小题12分，第二小题10分，共22分）}
+		\begin{enumerate}
+			\item 设球 $\Omega_1: x^2 + y^2 + z^2 \le R^2$ 和球 $\Omega_2: x^2 + y^2 + z^2 \le 2Rz \, (R > 0)$ 的公共部分体积积为 $\frac{5\pi}{12}$，记 $\Omega_1$ 的表面位于 $\Omega_2$ 内部的部分的面积为 $S$，求 $R$ 和 $S$ 的值.
+			\item 设 $\Sigma$ 为曲面 $z = x^2 + y^2 \, (z \le 1)$ 的上侧，计算曲面积分
+			\[ I = \iint_{\Sigma} (x-1)^3 \diff y \diff z + (y-1)^3 \diff z \diff x + (z-1) \diff x \diff y. \]
+		\end{enumerate}
+		
+		\subsubsection*{五、（8分）}
+		设直线 $L: \begin{cases} x+y-z-1 = 0 \\ x-y+z+1 = 0 \end{cases}$ 及平面 $\Pi: x+y+z = 0$，求直线 $L$ 在平面 $\Pi$ 上的投影直线方程.
+		
+		\subsubsection*{六、（10分）}
+		设函数 $f(x)$ 在 $(-\infty, +\infty)$ 内具有一阶连续导数，$L$ 是上半平面 $(y > 0)$ 内的有向分段光滑曲线，其起点为 $(a,b)$，终点为 $(c,d)$.记
+		\[ I = \int_{L} \frac{1}{y} [1 + y^2 f(xy)] \diff x + \frac{x}{y^2} [y^2 f(xy) - 1] \diff y. \]
+		\begin{enumerate}
+			\item 证明曲线积分 $I$ 与路径 $L$ 无关；
+			\item 当 $ab = cd$ 时，求积分 $I$ 的值.
+		\end{enumerate}
+		
+		\subsubsection*{七、（10分）}
+		已知函数 $f(x,y) = x + y + xy$，曲线 $C: x^2 + y^2 + xy = 3$，求 $f(x,y)$ 在曲线 $C$ 上的最大方向导数.
+		
+		\subsubsection*{八、（10分）}
+		求微分方程 $y'' + a^2 y = \sin x$ 的通解，其中常数 $a > 0$.
+		
+	\end{multicols} % 结束双栏
+\end{document}
